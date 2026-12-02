@@ -227,3 +227,37 @@ export const LINKS = {
   linkedin: 'https://www.linkedin.com/in/davidtitilola43',
   email: 'itsjustcrypto101@gmail.com',
 };
+
+// Quiz: questions on this edition's stories. `a` is the index of the right answer.
+export const QUIZ = [
+  {
+    q: 'Roughly how much did bitcoin fall in November 2026?',
+    o: ['About 5%', 'About 12%', 'About 24%', 'About 50%'],
+    a: 2,
+    e: 'It fell 23.6%, from about $77,600 to about $59,300. Its worst month since 2022.',
+  },
+  {
+    q: 'Which big coin held up best in November?',
+    o: ['Ether', 'Tron', 'Solana', 'BNB'],
+    a: 1,
+    e: 'Tron slipped only about 2%, while ether lost nearly 27%.',
+  },
+  {
+    q: 'What happens to the CLARITY Act if it hasn’t passed by 3 January?',
+    o: ['It becomes law automatically', 'It goes to the Supreme Court', 'It dies and the new Congress has to start again', 'It moves to the UK'],
+    a: 2,
+    e: 'A bill that hasn’t passed when a Congress ends dies with it.',
+  },
+  {
+    q: 'Why is frozen USDC easier to recover than stolen bitcoin?',
+    o: ['USDC is worth more', 'Its issuer can freeze it', 'Bitcoin is untraceable', 'USDC is insured by the FCA'],
+    a: 1,
+    e: 'Stablecoin issuers can lock tokens. Nobody can freeze bitcoin, which is why hackers swap into it.',
+  },
+  {
+    q: 'Roughly how many crypto applications has the FCA approved since 2020?',
+    o: ['Fewer than 1 in 5', 'About half', 'Almost all of them', 'None yet'],
+    a: 0,
+    e: 'Just 68 of the 395 it has assessed, which is why WisdomTree’s approval made news.',
+  },
+];

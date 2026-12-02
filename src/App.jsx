@@ -3,7 +3,7 @@ import {
   ArrowRight, ArrowUp, ArrowUpRight, Check, Copy, Instagram, Linkedin, Mail, Menu, X,
 } from 'lucide-react';
 import {
-  EDITION, PERSONAS, SNAPSHOT, LEAD, NUMBERS, CATEGORIES, STORIES, HACKS, DIARY, LINKS,
+  EDITION, PERSONAS, SNAPSHOT, LEAD, NUMBERS, CATEGORIES, STORIES, HACKS, DIARY, LINKS, QUIZ,
 } from './data.js';
 
 /* ------------------------------------------------------------------ */
@@ -169,6 +169,7 @@ const JUMPS = [
   { href: '#numbers', label: 'Numbers' },
   { href: '#stories', label: 'Stories' },
   { href: '#hacks', label: 'Hacks' },
+  { href: '#quiz', label: 'Quiz' },
   { href: '#diary', label: 'Diary' },
 ];
 
@@ -672,6 +673,129 @@ function Hacks() {
 }
 
 /* ------------------------------------------------------------------ */
+/* Quiz                                                                */
+/* ------------------------------------------------------------------ */
+
+function scoreLine(score, total) {
+  if (score === total) return 'Full marks. You could write next week’s edition.';
+  if (score >= total - 1) return 'Nearly perfect. You clearly read the stories.';
+  if (score >= Math.ceil(total / 2)) return 'Not bad. Skim the stories above to pick up the rest.';
+  return 'Tricky week. The stories above have every answer.';
+}
+
+function Quiz({ onJoin }) {
+  const [i, setI] = useState(0);
+  const [picked, setPicked] = useState(null);
+  const [score, setScore] = useState(0);
+  const [finished, setFinished] = useState(false);
+  const qRef = useRef(null);
+  const item = QUIZ[i];
+  const answered = picked !== null;
+  const last = i === QUIZ.length - 1;
+
+  function pick(idx) {
+    if (answered) return;
+    setPicked(idx);
+    if (idx === item.a) setScore((s) => s + 1);
+  }
+  function next() {
+    if (last) { setFinished(true); return; }
+    setI(i + 1);
+    setPicked(null);
+    setTimeout(() => qRef.current && qRef.current.focus(), 0);
+  }
+  function restart() {
+    setI(0); setPicked(null); setScore(0); setFinished(false);
+    setTimeout(() => qRef.current && qRef.current.focus(), 0);
+  }
+
+  return (
+    <section id="quiz" aria-labelledby="quiz-title" className="gutter mx-auto max-w-page scroll-mt-20 py-12 lg:py-16">
+      <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+        <SectionHead
+          eyebrow="Quiz"
+          title="Were you paying attention?"
+          id="quiz-title"
+          intro={`${QUIZ.length} quick questions on this edition's stories. No sign-up needed.`}
+        />
+        <div className="rounded-lg border border-line bg-surface">
+          {!finished ? (
+            <>
+              <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-3 sm:px-6">
+                <span className="font-mono text-[12px] font-semibold uppercase tracking-[0.08em] text-muted">
+                  Question <span className="num text-ink">{i + 1}</span> of <span className="num">{QUIZ.length}</span>
+                </span>
+                <span className="flex gap-1" aria-hidden="true">
+                  {QUIZ.map((_, k) => (
+                    <span key={k} className={`h-1.5 w-6 rounded-sm ${k < i || (k === i && answered) ? 'bg-ink' : k === i ? 'bg-lime' : 'bg-line'}`} />
+                  ))}
+                </span>
+              </div>
+              <div className="flex flex-col gap-4 px-5 py-5 sm:px-6">
+                <p ref={qRef} tabIndex={-1} className="display text-[23px] font-medium leading-snug outline-none sm:text-[26px]">{item.q}</p>
+                <div className="grid gap-2" role="group" aria-label="Answers">
+                  {item.o.map((opt, idx) => {
+                    const right = answered && idx === item.a;
+                    const wrong = answered && idx === picked && idx !== item.a;
+                    return (
+                      <button
+                        key={opt}
+                        type="button"
+                        onClick={() => pick(idx)}
+                        disabled={answered}
+                        className={`flex min-h-[50px] items-center gap-3 rounded-md border px-4 py-3 text-left text-[15.5px] transition-colors ${
+                          right ? 'border-olive bg-wash text-ink' : wrong ? 'border-amber-ink text-ink' : answered ? 'border-line text-muted' : 'border-line bg-alabaster text-ink hover:border-ink hover:bg-wash'
+                        }`}
+                      >
+                        <span className="w-4 shrink-0 font-mono text-[12px] font-semibold text-muted">{'ABCD'[idx]}</span>
+                        <span className="flex-1">{opt}</span>
+                        {right && <Check size={18} strokeWidth={2.5} className="shrink-0 text-olive" aria-label="Correct answer" />}
+                        {wrong && <X size={18} strokeWidth={2.5} className="shrink-0 text-amber-ink" aria-label="Your answer" />}
+                      </button>
+                    );
+                  })}
+                </div>
+                <p className="min-h-[48px] text-[15px] text-slate" aria-live="polite">
+                  {answered && (
+                    <>
+                      <span className={`font-semibold ${picked === item.a ? 'text-olive' : 'text-amber-ink'}`}>{picked === item.a ? 'Correct. ' : 'Not quite. '}</span>
+                      {item.e}
+                    </>
+                  )}
+                </p>
+                <div>
+                  <button
+                    type="button"
+                    onClick={next}
+                    disabled={!answered}
+                    className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-ink px-5 text-[15px] font-semibold text-surface transition-colors disabled:cursor-not-allowed disabled:bg-line disabled:text-muted"
+                  >
+                    {last ? 'See my score' : 'Next question'} <ArrowRight size={16} aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            </>
+          ) : (
+            <div className="flex flex-col gap-4 px-5 py-7 sm:px-6" aria-live="polite">
+              <p className="eyebrow">Your score</p>
+              <p className="num font-mono text-[56px] font-semibold leading-none tracking-[-0.03em] text-ink">
+                {score}<span className="text-muted">/{QUIZ.length}</span>
+              </p>
+              <p className="display text-[22px] font-medium leading-snug">{scoreLine(score, QUIZ.length)}</p>
+              <p className="text-[15px] text-slate">A new quiz comes with every edition. Join free to get it in your inbox.</p>
+              <div className="flex flex-wrap gap-3">
+                <button type="button" onClick={onJoin} className="min-h-[46px] rounded-full bg-lime px-5 text-[15px] font-semibold text-ink transition-colors hover:bg-[#A6DD1F]">Join free</button>
+                <button type="button" onClick={restart} className="min-h-[46px] rounded-full border border-line bg-surface px-5 text-[15px] font-semibold text-ink transition-colors hover:border-ink hover:bg-wash">Play again</button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Diary                                                               */
 /* ------------------------------------------------------------------ */
 
@@ -868,6 +992,8 @@ export default function App() {
         <Stories onOpen={setStoryId} />
         <Rule />
         <Hacks />
+        <Rule />
+        <Quiz onJoin={() => setJoin(true)} />
         <Rule />
         <Diary />
       </main>

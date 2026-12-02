@@ -18,7 +18,7 @@ A weekly, community-focused roundup of what is moving crypto. The page includes:
 
 | Path                | Purpose                                                                 |
 | ------------------- | ----------------------------------------------------------------------- |
-| `src/data.js`       | **This week's content**: stories, numbers, snapshot, hacks chart, diary |
+| `src/data.js`       | **This week's content**: stories, numbers, snapshot, hacks, quiz, diary |
 | `src/App.jsx`       | The page itself, a React component styled with Tailwind CSS             |
 | `src/styles.css`    | Base styles and shared classes                                          |
 | `tailwind.config.js`| Design tokens: colours, fonts, radii                                    |
@@ -30,7 +30,7 @@ GitHub Pages serves the `main` branch as-is, so the built files in `assets/` mus
 
 ## Publishing a new edition
 
-1. Edit `src/data.js`: update `EDITION.weekOf`, the lead story, numbers, stories, hacks and diary.
+1. Edit `src/data.js`: update `EDITION.weekOf`, the lead story, numbers, stories, hacks, quiz and diary.
 2. Run `npm install` (first time only), then `npm run build`.
 3. Commit `src/` and `assets/` to `main`. GitHub Pages redeploys automatically.
 
