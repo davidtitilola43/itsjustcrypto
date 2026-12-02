@@ -16,22 +16,25 @@ A weekly, community-focused roundup of what is moving crypto. The page includes:
 
 ## Project structure
 
-| File         | Purpose                                                            |
-| ------------ | ------------------------------------------------------------------ |
-| `index.html` | The whole site: markup, styles and script in one self-contained file |
-| `CNAME`      | Custom domain for GitHub Pages (`itsjustcrypto.com`)               |
+| Path                | Purpose                                                                 |
+| ------------------- | ----------------------------------------------------------------------- |
+| `src/data.js`       | **This week's content**: stories, numbers, snapshot, hacks chart, diary |
+| `src/App.jsx`       | The page itself, a React component styled with Tailwind CSS             |
+| `src/styles.css`    | Base styles and shared classes                                          |
+| `tailwind.config.js`| Design tokens: colours, fonts, radii                                    |
+| `index.html`        | Page shell that loads the built files                                   |
+| `assets/`           | Built CSS and JS. Committed so GitHub Pages can serve them directly     |
+| `CNAME`             | Custom domain for GitHub Pages (`itsjustcrypto.com`)                    |
 
-There is no build step. The site is served directly by GitHub Pages from the `main` branch.
+GitHub Pages serves the `main` branch as-is, so the built files in `assets/` must be committed.
 
-## Adding a new story
+## Publishing a new edition
 
-1. Open `index.html` and copy an existing `<article class="card" ...>` block inside `#feed`.
-2. Set `data-t` to `politics`, `laws`, `markets`, `hacks` or `acct`, and use the matching `tag` class.
-3. Fill in the headline, short summary, full text, *Why it matters to you* note, date and source links.
-4. Update the week in the hero (`Week of ...`) and the numbers strip if needed.
-5. Commit to `main`. GitHub Pages redeploys automatically.
+1. Edit `src/data.js`: update `EDITION.weekOf`, the lead story, numbers, stories, hacks and diary.
+2. Run `npm install` (first time only), then `npm run build`.
+3. Commit `src/` and `assets/` to `main`. GitHub Pages redeploys automatically.
 
-To preview locally, open `index.html` in a browser, or run `python3 -m http.server` and visit `http://localhost:8000`.
+To preview locally, run `npm run build`, then `python3 -m http.server` and visit `http://localhost:8000`.
 
 ## Disclaimer
 

@@ -1,0 +1,46 @@
+/** Its Just Crypto design tokens: warm editorial light mode, flat print surfaces. */
+module.exports = {
+  content: ['./src/**/*.{js,jsx}', './index.html'],
+  theme: {
+    extend: {
+      colors: {
+        canvas: '#F5F7F2',
+        surface: '#FFFFFF',
+        alabaster: '#FAFBF8',
+        ink: '#14171A',
+        slate: '#374151',
+        muted: '#525A66',
+        line: '#E2E5DC',
+        wash: '#F0F3EB',
+        lime: '#B4EC2D',
+        olive: '#4D7C0F',
+        amber: '#D97706',
+        'amber-ink': '#B45309',
+        'amber-bright': '#F59E0B',
+        blue: '#2563EB',
+        emerald: '#15803D',
+        teal: '#0F766E',
+        indigo: '#4F46E5',
+        'ink-2': '#1E2226',
+        'ink-line': '#2C3238',
+        'ink-muted': '#A3ABB5',
+      },
+      fontFamily: {
+        serif: ['Newsreader', 'Georgia', 'Times New Roman', 'serif'],
+        sans: ['"IBM Plex Sans"', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+      },
+      borderRadius: {
+        none: '0',
+        sm: '4px',
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
+        full: '9999px',
+      },
+      boxShadow: { none: 'none' },
+      maxWidth: { page: '1120px', read: '680px' },
+    },
+  },
+  plugins: [],
+};

@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-canvas text-slate font-sans antialiased;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 2px solid #14171A; outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: #B4EC2D; }
+  [hidden] { display: none !important; }
+}
+
+@layer components {
+  .gutter {
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .eyebrow {
+    @apply font-mono text-[11.5px] font-semibold uppercase text-muted;
+    letter-spacing: 0.08em;
+  }
+  .display { @apply font-serif text-ink; font-optical-sizing: auto; letter-spacing: -0.015em; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Animated print-style underline */
+  .ulink {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.25s ease;
+    text-decoration: none;
+  }
+  .ulink:hover, .ulink:focus-visible { background-size: 100% 1px; }
+  .ulink-on {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    text-decoration: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
